@@ -1,9 +1,10 @@
 /*
- * TinyRTOS V1.5.0 – Cooperative Task Scheduler
+ * TinyRTOS V1.6.0 – Cooperative Task Scheduler
  * Nikolai Radke, 2026
  *
  * Footprint: ~330 bytes flash (kernel), ~250 without idle sleep
  * RAM: 4 bytes (2 without idle sleep) + 2 bytes per task
+ *      + 1 byte if delay() is used in tasks
  *      + TINYRTOS_STACK_SIZE per task, except the first
  *
  * The first registered task runs on the Arduino stack and gets all free RAM.

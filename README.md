@@ -124,7 +124,8 @@ and can use all free RAM. Register the task with the deepest call stack
 
 When all tasks are waiting in `rtos_delay()` or `rtos_lock()`, TinyRTOS puts the CPU
 to sleep until the next millisecond tick. Timer0 keeps running, so `millis()` stays
-accurate. A task waiting in `rtos_lock()` checks the lock once per tick.
+accurate. A task waiting in `rtos_lock()` checks the lock once per tick. A task waiting in
+`delay()` keeps the CPU awake.
 
 Costs ~80 bytes of flash and 2 bytes of RAM. To disable, uncomment in `TinyRTOS.h`:
 
@@ -148,11 +149,14 @@ So why call it an **RTOS?** Because *TinyCooperativeRoundRobinTaskScheduler* or 
 > [!NOTE]
 > TinyRTOS relies on programming discipline instead of preemptive interruption. Alas.
 
-1. Never use `delay()` – always use `rtos_delay()`
+1. Prefer `rtos_delay()` over `delay()` – both let other tasks run, but only `rtos_delay()` lets the CPU sleep. `delayMicroseconds()` and `_delay_ms()` still block, and so does `delay()` on megaTinyCore (tinyAVR 0/1/2)
 2. No long loops without `rtos_yield()` in between
 3. Never call `rtos_yield()` from an ISR or with interrupts disabled, it always returns with interrupts enabled
 4. Always call `rtos_unlock()` – a missing unlock blocks the other task forever.
 5. Tasks must be infinite loops – returning causes undefined behavior
+
+TinyRTOS defines `yield()` to make `delay()` cooperative, so it can't be combined
+with other libraries that define `yield()` (e.g. other schedulers).
 
 ## License
 

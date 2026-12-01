@@ -1,4 +1,4 @@
-# TinyRTOS V1.5.0
+# TinyRTOS V1.6.0
 
 Cooperative task scheduler with resource locks for classic ATtiny and ATmega AVR MCUs.
 
@@ -23,7 +23,7 @@ Cooperative task scheduler with resource locks for classic ATtiny and ATmega AVR
 
 ## Rules
 
-1. Never use `delay()` – always use `rtos_delay()`
+1. Prefer `rtos_delay()` over `delay()` – both let other tasks run, but only `rtos_delay()` lets the CPU sleep. `delayMicroseconds()` and `_delay_ms()` still block, and so does `delay()` on megaTinyCore (tinyAVR 0/1/2)
 2. No long loops without `rtos_yield()` in between
 3. Never call `rtos_yield()` from an ISR or with interrupts disabled, it always returns with interrupts enabled
 4. Always call `rtos_unlock()` – a missing unlock blocks the other task forever.

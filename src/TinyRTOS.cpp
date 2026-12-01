@@ -31,6 +31,7 @@ uint8_t  _mr_stk[TINYRTOS_MAX_TASKS - 1][TINYRTOS_STACK_SIZE] __attribute__((use
 uint8_t *_mr_spt[TINYRTOS_MAX_TASKS]                          __attribute__((used));
 uint8_t  _mr_n   __attribute__((used)) = 0;
 uint8_t  _mr_cur __attribute__((used)) = 0;
+static uint8_t _mr_run = 0; // Set by rtos_run(), only linked if delay() is used
 
 #ifdef _TINYRTOS_PC3
   #define _MR_FRAME 21  // 18 registers + PCE + PCH
@@ -137,7 +138,17 @@ void __attribute__((naked, used)) rtos_yield(void) {
 // Its first rtos_yield() overwrites _mr_spt[0] with the saved SP.
 
 void rtos_run(void) {
+    _mr_run = 1;
     ((TaskFunc)(uintptr_t)_mr_spt[0])();
+}
+
+// The Arduino core calls yield() from delay(). Overriding its weak default
+// makes delay() cooperative inside tasks. Before rtos_run() it does nothing,
+// so delay() in setup() behaves as usual.
+// Note: megaTinyCore's delay() does not call yield() – it still blocks there.
+
+void yield(void) {
+    if (_mr_run) rtos_yield();
 }
 
 #ifdef TINYRTOS_IDLE_SLEEP
