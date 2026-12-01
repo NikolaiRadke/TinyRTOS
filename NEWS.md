@@ -2,6 +2,7 @@
 
 ## 2026
 
+* **01.12.2026** Release **V1.6.0** with cooperative `delay()` – even inside libraries.
 * **29.10.2026** Release **V1.5.0** with up to 192 bytes less RAM and race-free idle sleep.
 * **04.10.2026** Release **V1.4.0** with a 30 % smaller kernel and exact idle sleep timing.
 * **04.10.2026** Release **V1.3.3** with fiexd Idle-Sleep compile error on tinyAVR 0/1/2 and AVR Dx (megaTinyCore, DxCore)
